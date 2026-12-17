@@ -382,7 +382,6 @@ namespace spdmon
 
     private:
         std::vector<StatusLine *> status_lines_ = {};
-        int change_since_last_print_{0};
     };
 
     class StatusLine

@@ -709,10 +709,10 @@ namespace spdmon
     }
 
 #define IS_ONE_OF_TYPE(sink)                                                    \
-    (typeid(*(sink)) == typeid(spdlog::sinks::stdout_sink_st)) ||               \
-        (typeid(*(sink)) == typeid(spdlog::sinks::stdout_sink_mt)) ||           \
-        (typeid(*(sink)) == typeid(spdlog::sinks::ansicolor_stdout_sink_st)) || \
-        (typeid(*(sink)) == typeid(spdlog::sinks::ansicolor_stdout_sink_mt))
+    (typeid(sink) == typeid(spdlog::sinks::stdout_sink_st)) ||               \
+        (typeid(sink) == typeid(spdlog::sinks::stdout_sink_mt)) ||           \
+        (typeid(sink) == typeid(spdlog::sinks::ansicolor_stdout_sink_st)) || \
+        (typeid(sink) == typeid(spdlog::sinks::ansicolor_stdout_sink_mt))
 
     class LoggerProgress final : public BaseProgress, StatusLine
     {
@@ -731,7 +731,8 @@ namespace spdmon
             std::vector<spdlog::sink_ptr> sinks;
             for (const auto &sink : logger->sinks())
             {
-                if (not(IS_ONE_OF_TYPE(sink)))
+                auto &_sink = *sink;
+                if (not(IS_ONE_OF_TYPE(_sink)))
                 {
                     sinks.push_back(sink);
                 }

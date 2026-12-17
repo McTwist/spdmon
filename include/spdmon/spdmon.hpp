@@ -205,7 +205,7 @@ namespace spdmon
 
             if (total_ == 0)
             {
-                fmt::format_to(fmt::appender(buf), mNoTotalFmt, fmt::arg("desc", desc_),
+                fmt::format_to(fmt::appender(buf), fmt::runtime(mNoTotalFmt), fmt::arg("desc", desc_),
                                fmt::arg("n", n_.load()),
                                fmt::arg("elapsed", elapsed),
                                fmt::arg("eol", kTermEol));
@@ -220,9 +220,9 @@ namespace spdmon
 
             const float percent = frac * 100;
 
-            fmt::format_to(fmt::appender(buf), mLbarFmt, fmt::arg("desc", desc_),
+            fmt::format_to(fmt::appender(buf), fmt::runtime(mLbarFmt), fmt::arg("desc", desc_),
                           fmt::arg("frac", percent));
-            fmt::format_to(fmt::appender(right), mRbarFmt, fmt::arg("n", n_.load()),
+            fmt::format_to(fmt::appender(right), fmt::runtime(mRbarFmt), fmt::arg("n", n_.load()),
                           fmt::arg("total", total_),
                           fmt::arg("elapsed", elapsed),
                           fmt::arg("remaining", remaining),
